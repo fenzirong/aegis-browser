@@ -1,0 +1,55 @@
+# Gradle
+.gradle/
+build/
+app/build/
+.kotlin/
+local.properties
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+
+# Scratch / temporary working files
+scratch/
+tmp/
+tmp_*
+*-scratch*
+*.bak
+*.orig
+*.rej
+
+# Android
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+captures/
+.externalNativeBuild/
+.cxx/
+app/release/
+app/debug/
+*.jks
+*.keystore
+keystore.properties
+
+# Room generated schemas are checked in
+!app/schemas/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs / temp
+*.log
+*.hprof
+*.tmp

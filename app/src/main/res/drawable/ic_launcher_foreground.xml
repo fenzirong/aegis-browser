@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Shield outline -->
+    <path
+        android:fillColor="#8AB4F8"
+        android:pathData="M54,24 L78,33 L78,55 C78,68 68,78 54,84 C40,78 30,68 30,55 L30,33 Z" />
+
+    <!-- Inner globe ring -->
+    <path
+        android:fillColor="#0E1B2C"
+        android:pathData="M54,34 L70,40 L70,55 C70,63.5 63.5,71 54,75.4 C44.5,71 38,63.5 38,55 L38,40 Z" />
+
+    <!-- Globe meridians -->
+    <path
+        android:fillColor="#1B6FE0"
+        android:pathData="M53,38 h2 v34 h-2 Z" />
+    <path
+        android:fillColor="#1B6FE0"
+        android:pathData="M40,54 h28 v2 h-28 Z" />
+    <path
+        android:fillColor="#1B6FE0"
+        android:pathData="M54,38 C48,44 48,64 54,72 C60,64 60,44 54,38 Z" />
+
+</vector>

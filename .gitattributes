@@ -1,0 +1,19 @@
+# Normalize line endings so CI (Linux runners) always receives usable scripts.
+* text=auto
+
+# Shell scripts must stay LF or `./gradlew` fails with a bad interpreter error.
+gradlew text eol=lf
+*.sh text eol=lf
+
+# Windows batch files stay CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary artifacts must never be line-ending converted.
+*.jar binary
+*.apk binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.keystore binary
+*.jks binary

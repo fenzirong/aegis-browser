@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#0E1B2C</color>
+    <color name="aegis_primary">#1B6FE0</color>
+    <color name="aegis_primary_dark">#8AB4F8</color>
+    <color name="aegis_secondary">#00796B</color>
+    <color name="aegis_surface">#101418</color>
+    <color name="aegis_on_surface">#E6EAF0</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>
