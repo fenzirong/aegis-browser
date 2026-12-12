@@ -112,19 +112,18 @@ fun ExtensionManagerScreen(
                 title = {
                     Column {
                         Text(
-                            text = "Extensions",
+                            text = "扩展管理",
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
                         Text(
                             text = buildString {
-                                append("Chrome & Edge")
+                                append("Chrome 与 Edge")
                                 if (extensions.isNotEmpty()) {
-                                    append(" · ")
+                                    append(" · 已启用 ")
                                     append(extensions.count { it.enabled })
                                     append("/")
                                     append(extensions.size)
-                                    append(" enabled")
                                 }
                             },
                             style = MaterialTheme.typography.labelSmall,
@@ -134,7 +133,7 @@ fun ExtensionManagerScreen(
                 },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "返回")
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -177,7 +176,7 @@ fun ExtensionManagerScreen(
                         modifier = Modifier.size(18.dp),
                     )
                     Spacer(Modifier.width(8.dp))
-                    Text("Install Local .crx / .zip / .user.js")
+                    Text("安装本地 .crx / .zip / .user.js")
                 }
             }
 
@@ -195,7 +194,7 @@ fun ExtensionManagerScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = "Installed",
+                        text = "已安装",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                         modifier = Modifier.weight(1f),
@@ -229,11 +228,11 @@ fun ExtensionManagerScreen(
     pendingUninstall?.let { target ->
         AlertDialog(
             onDismissRequest = { pendingUninstall = null },
-            title = { Text("Uninstall extension?") },
+            title = { Text("卸载该扩展？") },
             text = {
                 Text(
-                    "\"${target.name}\" and its extracted files will be removed. " +
-                        "Anything it injected into open pages stops immediately.",
+                    "「${target.name}」及其已解压的文件都将被移除，" +
+                        "它注入到已打开页面的内容会立即失效。",
                 )
             },
             confirmButton = {
@@ -246,11 +245,11 @@ fun ExtensionManagerScreen(
                         contentColor = MaterialTheme.colorScheme.error,
                     ),
                 ) {
-                    Text("Uninstall")
+                    Text("卸载")
                 }
             },
             dismissButton = {
-                TextButton(onClick = { pendingUninstall = null }) { Text("Cancel") }
+                TextButton(onClick = { pendingUninstall = null }) { Text("取消") }
             },
         )
     }
@@ -267,13 +266,13 @@ private fun StoreShortcuts(onOpenUrl: (String) -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         StoreCard(
-            title = "Chrome Web Store",
+            title = "Chrome 商店",
             subtitle = "chromewebstore.google.com",
             onClick = { onOpenUrl(CHROME_WEB_STORE_URL) },
             modifier = Modifier.weight(1f),
         )
         StoreCard(
-            title = "Edge Add-ons",
+            title = "Edge 商店",
             subtitle = "microsoftedge.microsoft.com",
             onClick = { onOpenUrl(EDGE_ADDONS_URL) },
             modifier = Modifier.weight(1f),
@@ -315,7 +314,7 @@ private fun StoreCard(
             )
             Spacer(Modifier.height(6.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(text = "Open", style = MaterialTheme.typography.labelMedium)
+                Text(text = "打开", style = MaterialTheme.typography.labelMedium)
                 Spacer(Modifier.width(4.dp))
                 Icon(
                     Icons.Filled.OpenInNew,
@@ -350,14 +349,14 @@ private fun DirectInstallCard(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text(
-                text = "Install Directly",
+                text = "直接安装",
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.primary,
             )
             OutlinedTextField(
                 value = input,
                 onValueChange = onInputChange,
-                label = { Text("Store URL or extension ID") },
+                label = { Text("商店链接或扩展 ID") },
                 placeholder = { Text("https://chromewebstore.google.com/detail/…") },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
@@ -369,12 +368,12 @@ private fun DirectInstallCard(
                 supportingText = {
                     val hint = when {
                         input.isBlank() ->
-                            "Accepts a Chrome Web Store URL, an Edge Add-ons URL, " +
-                                "or a 32-character extension id."
+                            "支持 Chrome 商店链接、Edge 商店链接，" +
+                                "或 32 位扩展 ID。"
                         resolved != null ->
-                            "Resolved: ${resolved.storeLabel} · ${resolved.extensionId}"
+                            "已识别：${resolved.storeLabel} · ${resolved.extensionId}"
                         else ->
-                            "Unrecognised reference — paste a store URL or a 32-char id."
+                            "无法识别该引用 —— 请粘贴商店链接或 32 位 ID。"
                     }
                     Text(hint)
                 },
@@ -391,7 +390,7 @@ private fun DirectInstallCard(
                         color = MaterialTheme.colorScheme.onPrimary,
                     )
                     Spacer(Modifier.width(8.dp))
-                    Text("Installing…")
+                    Text("安装中…")
                 } else {
                     Icon(
                         Icons.Filled.Add,
@@ -399,7 +398,7 @@ private fun DirectInstallCard(
                         modifier = Modifier.size(18.dp),
                     )
                     Spacer(Modifier.width(8.dp))
-                    Text("Install")
+                    Text("安装")
                 }
             }
         }
@@ -542,7 +541,7 @@ private fun ExtensionCard(
                     },
                 )
                 if (!extension.enabled) {
-                    ExtensionBadge(text = "DISABLED")
+                    ExtensionBadge(text = "已禁用")
                 }
             }
 
@@ -571,7 +570,7 @@ private fun ExtensionCard(
                             modifier = Modifier.size(18.dp),
                         )
                         Spacer(Modifier.width(4.dp))
-                        Text("Popup")
+                        Text("打开弹窗")
                     }
                 }
                 if (extension.optionsPage != null) {
@@ -582,7 +581,7 @@ private fun ExtensionCard(
                             modifier = Modifier.size(18.dp),
                         )
                         Spacer(Modifier.width(4.dp))
-                        Text("Options")
+                        Text("扩展选项")
                     }
                 }
                 if (hasPermissions) {
@@ -598,8 +597,8 @@ private fun ExtensionCard(
                         )
                         Spacer(Modifier.width(4.dp))
                         Text(
-                            text = "Permissions (" +
-                                (permissions.size + hostPermissions.size) + ")",
+                            text = "权限（" +
+                                (permissions.size + hostPermissions.size) + "）",
                         )
                     }
                 }
@@ -615,14 +614,14 @@ private fun ExtensionCard(
                         modifier = Modifier.size(18.dp),
                     )
                     Spacer(Modifier.width(4.dp))
-                    Text("Uninstall")
+                    Text("卸载")
                 }
             }
 
             if (expanded && hasPermissions) {
                 Spacer(Modifier.height(4.dp))
-                PermissionGroup(title = "API", values = permissions)
-                PermissionGroup(title = "Hosts", values = hostPermissions)
+                PermissionGroup(title = "API 权限", values = permissions)
+                PermissionGroup(title = "主机权限", values = hostPermissions)
             }
         }
     }
@@ -686,11 +685,11 @@ private fun EmptyExtensionsCard() {
             .padding(vertical = 32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text("No extensions installed", style = MaterialTheme.typography.titleMedium)
+        Text("暂无已安装扩展", style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(4.dp))
         Text(
-            text = "Install from the Chrome Web Store, Microsoft Edge Add-ons, " +
-                "or a local .crx / .zip / .user.js file.",
+            text = "可从 Chrome 商店、Edge 商店安装，" +
+                "也可加载本地的 .crx / .zip / .user.js 文件。",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -724,7 +723,7 @@ internal fun resolveInputPreview(input: String): ResolvedInput? {
     val label = when (ref.store) {
         ExtensionStore.CHROME_WEB_STORE -> "Chrome"
         ExtensionStore.EDGE_ADDONS -> "Edge"
-        ExtensionStore.LOCAL -> "Local"
+        ExtensionStore.LOCAL -> "本地"
     }
     return ResolvedInput(extensionId = ref.extensionId, storeLabel = label)
 }
@@ -733,8 +732,8 @@ internal fun resolveInputPreview(input: String): ResolvedInput? {
 internal fun sourceLabel(source: String): String = when (source.trim().uppercase()) {
     "CHROME_WEB_STORE", "CHROME", "CWS" -> "Chrome"
     "EDGE_ADDONS", "EDGE", "EDGE_ADDON" -> "Edge"
-    "USERSCRIPT", "USER_SCRIPT", "TAMPERMONKEY" -> "Userscript"
-    else -> "Local"
+    "USERSCRIPT", "USER_SCRIPT", "TAMPERMONKEY" -> "用户脚本"
+    else -> "本地"
 }
 
 private val jsonCodec = Json { ignoreUnknownKeys = true }

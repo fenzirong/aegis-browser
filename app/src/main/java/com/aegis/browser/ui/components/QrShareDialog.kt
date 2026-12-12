@@ -50,7 +50,7 @@ fun QrShareDialog(
     url: String,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
-    title: String = "Share this page",
+    title: String = "二维码分享",
     qrSizePx: Int = 512,
     onCopyUrl: (String) -> Unit = {},
     onShare: (String) -> Unit = {},
@@ -90,7 +90,7 @@ fun QrShareDialog(
                     ) {
                         Image(
                             bitmap = qrBitmap.asImageBitmap(),
-                            contentDescription = "QR code for $trimmedUrl",
+                            contentDescription = "$trimmedUrl 的二维码",
                             modifier = Modifier
                                 .padding(12.dp)
                                 .size(220.dp),
@@ -102,7 +102,7 @@ fun QrShareDialog(
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
-                            text = "This URL cannot be encoded as a QR code.",
+                            text = "该网址无法生成二维码。",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.error,
                             textAlign = TextAlign.Center,
@@ -139,7 +139,7 @@ fun QrShareDialog(
                             modifier = Modifier.size(16.dp),
                         )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Copy URL")
+                        Text("复制链接")
                     }
                     Button(
                         onClick = { onShare(trimmedUrl) },
@@ -152,7 +152,7 @@ fun QrShareDialog(
                             modifier = Modifier.size(16.dp),
                         )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Share")
+                        Text("系统分享")
                     }
                 }
 
@@ -160,7 +160,7 @@ fun QrShareDialog(
                     onClick = onDismiss,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Text("Close")
+                    Text("关闭")
                 }
             }
         }

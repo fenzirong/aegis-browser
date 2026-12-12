@@ -117,18 +117,19 @@ fun ProfileManagerScreen(
                 title = {
                     Column {
                         Text(
-                            text = "Fingerprint Profiles",
+                            text = "指纹环境",
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
                         Text(
                             text = buildString {
+                                append("共 ")
                                 append(profiles.size)
-                                append(if (profiles.size == 1) " profile" else " profiles")
+                                append(" 个环境")
                                 if (selectedGroup != ALL_GROUPS) {
-                                    append(" · ")
+                                    append(" · 当前显示 ")
                                     append(visible.size)
-                                    append(" shown")
+                                    append(" 个")
                                 }
                             },
                             style = MaterialTheme.typography.labelSmall,
@@ -138,20 +139,20 @@ fun ProfileManagerScreen(
                 },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "返回")
                     }
                 },
                 actions = {
                     IconButton(onClick = onExportProfiles) {
                         Icon(
                             Icons.Filled.FileDownload,
-                            contentDescription = "Export profiles as JSON",
+                            contentDescription = "导出环境为 JSON",
                         )
                     }
                     IconButton(onClick = onImportProfiles) {
                         Icon(
                             Icons.Filled.FileUpload,
-                            contentDescription = "Import profiles from JSON",
+                            contentDescription = "从 JSON 导入环境",
                         )
                     }
                 },
@@ -169,7 +170,7 @@ fun ProfileManagerScreen(
                     )
                 },
                 icon = { Icon(Icons.Filled.Add, contentDescription = null) },
-                text = { Text("Random Profile") },
+                text = { Text("随机新建环境") },
             )
         },
     ) { innerPadding ->
@@ -201,7 +202,7 @@ fun ProfileManagerScreen(
                             label = {
                                 Text(
                                     text = if (group == ALL_GROUPS) {
-                                        "$ALL_GROUPS (${profiles.size})"
+                                        "${groupDisplayLabel(group)} (${profiles.size})"
                                     } else {
                                         "$group (${profiles.count { it.normalisedGroup() == group }})"
                                     },
@@ -241,11 +242,11 @@ fun ProfileManagerScreen(
     pendingDelete?.let { target ->
         AlertDialog(
             onDismissRequest = { pendingDelete = null },
-            title = { Text("Delete profile?") },
+            title = { Text("删除该环境？") },
             text = {
                 Text(
-                    "\"${target.name}\" and its stored cookies will be removed. " +
-                        "This cannot be undone.",
+                    "「${target.name}」及其已保存的 Cookie 都将被移除，" +
+                        "此操作无法撤销。",
                 )
             },
             confirmButton = {
@@ -258,11 +259,11 @@ fun ProfileManagerScreen(
                         contentColor = MaterialTheme.colorScheme.error,
                     ),
                 ) {
-                    Text("Delete")
+                    Text("删除")
                 }
             },
             dismissButton = {
-                TextButton(onClick = { pendingDelete = null }) { Text("Cancel") }
+                TextButton(onClick = { pendingDelete = null }) { Text("取消") }
             },
         )
     }
@@ -282,17 +283,17 @@ private data class SelfTestSite(
 private val SELF_TEST_SITES = listOf(
     SelfTestSite(
         title = "BrowserLeaks",
-        subtitle = "Canvas / WebGL / fonts",
+        subtitle = "Canvas / WebGL / 字体",
         url = "https://browserleaks.com/canvas",
     ),
     SelfTestSite(
         title = "Pixelscan",
-        subtitle = "Consistency & IP check",
+        subtitle = "一致性与 IP 检测",
         url = "https://pixelscan.net",
     ),
     SelfTestSite(
         title = "CreepJS",
-        subtitle = "Lie detection",
+        subtitle = "伪装破绽检测",
         url = "https://abrahamjuliot.github.io/creepjs/",
     ),
 )
@@ -309,14 +310,14 @@ private fun SelfTestCard(onOpenUrl: (String) -> Unit) {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Quick Fingerprint Self-Test",
+                text = "指纹快速自测",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                text = "Open a live detector in the browser to confirm the active " +
-                    "profile's canvas, WebGL, WebRTC and font surfaces agree.",
+                text = "在浏览器中打开在线检测站，确认当前激活环境的 Canvas、WebGL、" +
+                    "WebRTC 与字体特征彼此一致。",
                 style = MaterialTheme.typography.bodySmall,
             )
             Spacer(Modifier.height(12.dp))
@@ -374,7 +375,7 @@ private fun ProfileCard(
         Column(modifier = Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    text = profile.name.ifBlank { "Unnamed profile" },
+                    text = profile.name.ifBlank { "未命名环境" },
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.weight(1f),
@@ -383,7 +384,7 @@ private fun ProfileCard(
                 )
                 if (isActive) {
                     AegisBadge(
-                        text = "ACTIVE",
+                        text = "当前激活",
                         container = MaterialTheme.colorScheme.primary,
                         content = MaterialTheme.colorScheme.onPrimary,
                     )
@@ -401,7 +402,7 @@ private fun ProfileCard(
                     container = MaterialTheme.colorScheme.secondaryContainer,
                     content = MaterialTheme.colorScheme.onSecondaryContainer,
                 )
-                AegisBadge(text = profile.normalisedGroup())
+                AegisBadge(text = groupDisplayLabel(profile.normalisedGroup()))
                 AegisBadge(
                     text = proxyLabel(profile),
                     mono = true,
@@ -428,7 +429,7 @@ private fun ProfileCard(
                 spoofBadges(profile).forEach { (layer, mode) ->
                     val alarmed = mode == MODE_OFF || mode == MODE_BLOCK
                     AegisBadge(
-                        text = "$layer $mode",
+                        text = "${layerLabel(layer)} ${modeLabel(mode)}",
                         mono = true,
                         container = if (alarmed) {
                             MaterialTheme.colorScheme.errorContainer
@@ -469,7 +470,7 @@ private fun ProfileCard(
                             modifier = Modifier.size(18.dp),
                         )
                         Spacer(Modifier.width(4.dp))
-                        Text("Launch")
+                        Text("启动")
                     }
                 } else {
                     TextButton(onClick = { onSwitchProfile(profile) }) {
@@ -479,7 +480,7 @@ private fun ProfileCard(
                             modifier = Modifier.size(18.dp),
                         )
                         Spacer(Modifier.width(4.dp))
-                        Text("Switch")
+                        Text("切换")
                     }
                 }
                 TextButton(onClick = { onEditProfile(profile) }) {
@@ -489,7 +490,7 @@ private fun ProfileCard(
                         modifier = Modifier.size(18.dp),
                     )
                     Spacer(Modifier.width(4.dp))
-                    Text("Edit")
+                    Text("编辑")
                 }
                 TextButton(onClick = { onCloneProfile(profile) }) {
                     Icon(
@@ -498,7 +499,7 @@ private fun ProfileCard(
                         modifier = Modifier.size(18.dp),
                     )
                     Spacer(Modifier.width(4.dp))
-                    Text("Clone")
+                    Text("克隆")
                 }
                 TextButton(
                     onClick = { onDeleteProfile(profile) },
@@ -513,13 +514,13 @@ private fun ProfileCard(
                         modifier = Modifier.size(18.dp),
                     )
                     Spacer(Modifier.width(4.dp))
-                    Text("Delete")
+                    Text("删除")
                 }
             }
 
             if (profile.isDefault) {
                 Text(
-                    text = "Built-in default profile — always kept as a fallback.",
+                    text = "内置默认环境 — 始终保留作为兜底方案。",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -537,18 +538,17 @@ private fun EmptyProfilesCard(onCreateRandomProfile: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
-            text = "No profiles in this group",
+            text = "该分组暂无环境",
             style = MaterialTheme.typography.titleMedium,
         )
         Spacer(Modifier.height(4.dp))
         Text(
-            text = "Create a randomised virtual device to start browsing with a " +
-                "distinct fingerprint.",
+            text = "新建一个随机化虚拟设备，用一套独立指纹开始浏览。",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.height(12.dp))
-        OutlinedButton(onClick = onCreateRandomProfile) { Text("Add Random Profile") }
+        OutlinedButton(onClick = onCreateRandomProfile) { Text("随机新建环境") }
     }
 }
 
@@ -595,12 +595,39 @@ internal fun FingerprintProfile.normalisedGroup(): String =
 internal fun FingerprintProfile.isDirectProxy(): Boolean =
     proxyType.trim().uppercase() == "DIRECT" || proxyHost.isBlank()
 
+/** 仅用于展示的分组中文名；持久化值本身保持不变。 */
+internal fun groupDisplayLabel(group: String): String = when (group) {
+    ALL_GROUPS -> "全部"
+    DEFAULT_GROUP -> "默认"
+    else -> group
+}
+
+/** 仅用于展示的伪装模式 / 代理类型中文标签；数据值本身保持不变。 */
+internal fun modeLabel(mode: String): String = when (mode.trim().uppercase()) {
+    "NOISE" -> "噪声"
+    "BLOCK" -> "屏蔽"
+    "OFF" -> "关闭"
+    "MASK" -> "伪装"
+    "DISABLED" -> "禁用"
+    "ALTERED" -> "改写"
+    "REAL" -> "真实"
+    "DIRECT" -> "直连"
+    else -> mode
+}
+
+/** 仅用于展示的指纹层中文名称。 */
+internal fun layerLabel(layer: String): String = when (layer) {
+    "Fonts" -> "字体"
+    "Audio" -> "音频"
+    else -> layer
+}
+
 /** `DIRECT`, or `HTTP 10.0.0.2:8080` for a configured proxy. */
 internal fun proxyLabel(profile: FingerprintProfile): String {
     val type = profile.proxyType.trim().uppercase().ifBlank { "DIRECT" }
     if (type == "DIRECT") return "DIRECT"
     val host = profile.proxyHost.trim()
-    if (host.isBlank()) return "$type (no host)"
+    if (host.isBlank()) return "$type（未填写主机）"
     val port = profile.proxyPort
     return if (port in 1..65535) "$type $host:$port" else "$type $host"
 }
@@ -613,7 +640,7 @@ internal fun presetLabel(osPreset: String): String = when (osPreset.trim().upper
     "WINDOWS_EDGE" -> "Windows Edge"
     "MACOS_CHROME" -> "macOS"
     "LINUX_CHROME" -> "Linux"
-    else -> osPreset.trim().replace('_', ' ').ifBlank { "Unknown" }
+    else -> osPreset.trim().replace('_', ' ').ifBlank { "未知" }
 }
 
 /**

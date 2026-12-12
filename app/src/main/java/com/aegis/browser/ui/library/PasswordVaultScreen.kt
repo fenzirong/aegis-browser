@@ -101,10 +101,10 @@ fun PasswordVaultScreen(
         modifier = modifier,
         topBar = {
             TopAppBar(
-                title = { Text("Password vault") },
+                title = { Text("密码库") },
                 actions = {
                     IconButton(onClick = { showEditor = true }) {
-                        Icon(Icons.Filled.Add, contentDescription = "Add credential")
+                        Icon(Icons.Filled.Add, contentDescription = "添加账号密码")
                     }
                 },
             )
@@ -123,12 +123,12 @@ fun PasswordVaultScreen(
                     .padding(horizontal = 16.dp, vertical = 8.dp),
                 singleLine = true,
                 shape = RoundedCornerShape(16.dp),
-                placeholder = { Text("Search by origin or username") },
+                placeholder = { Text("按网站或用户名搜索") },
                 leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                 trailingIcon = {
                     if (searchQuery.isNotEmpty()) {
                         IconButton(onClick = { searchQuery = "" }) {
-                            Icon(Icons.Filled.Clear, contentDescription = "Clear search")
+                            Icon(Icons.Filled.Clear, contentDescription = "清除搜索")
                         }
                     }
                 },
@@ -202,11 +202,11 @@ fun PasswordVaultScreen(
     pendingDelete?.let { credential ->
         AlertDialog(
             onDismissRequest = { pendingDelete = null },
-            title = { Text("Delete credential?") },
+            title = { Text("删除该账号密码？") },
             text = {
                 Text(
-                    "The saved password for ${credential.origin} " +
-                        "(${credential.username}) will be removed.",
+                    "已保存的 ${credential.origin} " +
+                        "(${credential.username}) 密码将被移除。",
                 )
             },
             confirmButton = {
@@ -217,11 +217,11 @@ fun PasswordVaultScreen(
                         onDeleteCredential(credential)
                     },
                 ) {
-                    Text("Delete")
+                    Text("删除")
                 }
             },
             dismissButton = {
-                TextButton(onClick = { pendingDelete = null }) { Text("Cancel") }
+                TextButton(onClick = { pendingDelete = null }) { Text("取消") }
             },
         )
     }
@@ -270,7 +270,7 @@ private fun CredentialCard(
                 IconButton(onClick = onDelete) {
                     Icon(
                         imageVector = Icons.Filled.Delete,
-                        contentDescription = "Delete credential",
+                        contentDescription = "删除账号密码",
                         tint = MaterialTheme.colorScheme.error,
                     )
                 }
@@ -298,23 +298,23 @@ private fun CredentialCard(
                             Icons.Filled.VisibilityOff
                         },
                         contentDescription = if (revealedPassword == null) {
-                            "Reveal password"
+                            "显示密码"
                         } else {
-                            "Hide password"
+                            "隐藏密码"
                         },
                     )
                 }
                 IconButton(onClick = onCopy) {
                     Icon(
                         imageVector = Icons.Filled.ContentCopy,
-                        contentDescription = "Copy password",
+                        contentDescription = "复制密码",
                     )
                 }
             }
 
             if (revealFailed) {
                 Text(
-                    text = "Password unavailable \u2014 the vault key may have been reset.",
+                    text = "密码不可用 —— 密码库密钥可能已被重置。",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.error,
                 )
@@ -335,14 +335,14 @@ private fun EmptyVaultState(hasFilters: Boolean, modifier: Modifier = Modifier) 
             )
             Spacer(modifier = Modifier.height(12.dp))
             Text(
-                text = if (hasFilters) "No credentials match" else "Your vault is empty",
+                text = if (hasFilters) "没有匹配的账号密码" else "密码库还是空的",
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             if (!hasFilters) {
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "Saved logins are encrypted with the Android keystore.",
+                    text = "已保存的登录信息使用 Android keystore 加密。",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.outline,
                 )
@@ -366,13 +366,13 @@ private fun AddCredentialDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Add credential") },
+        title = { Text("添加账号密码") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = origin,
                     onValueChange = { origin = it },
-                    label = { Text("Origin") },
+                    label = { Text("网站") },
                     placeholder = { Text("example.com") },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(
@@ -384,7 +384,7 @@ private fun AddCredentialDialog(
                 OutlinedTextField(
                     value = username,
                     onValueChange = { username = it },
-                    label = { Text("Username") },
+                    label = { Text("用户名") },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Text,
@@ -395,7 +395,7 @@ private fun AddCredentialDialog(
                 OutlinedTextField(
                     value = password,
                     onValueChange = { password = it },
-                    label = { Text("Password") },
+                    label = { Text("密码") },
                     singleLine = true,
                     visualTransformation = if (passwordVisible) {
                         VisualTransformation.None
@@ -411,9 +411,9 @@ private fun AddCredentialDialog(
                                     Icons.Filled.Visibility
                                 },
                                 contentDescription = if (passwordVisible) {
-                                    "Hide password"
+                                    "隐藏密码"
                                 } else {
-                                    "Show password"
+                                    "显示密码"
                                 },
                             )
                         }
@@ -436,10 +436,10 @@ private fun AddCredentialDialog(
                         modifier = Modifier.size(16.dp),
                     )
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Generate strong password")
+                    Text("生成强密码")
                 }
                 Text(
-                    text = "Stored locally and encrypted with AES-256-GCM.",
+                    text = "仅保存在本机，并使用 AES-256-GCM 加密。",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.outline,
                 )
@@ -450,11 +450,11 @@ private fun AddCredentialDialog(
                 enabled = canSave,
                 onClick = { onConfirm(origin.trim(), username.trim(), password) },
             ) {
-                Text("Save")
+                Text("保存")
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text("取消") }
         },
     )
 }

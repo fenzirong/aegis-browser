@@ -65,7 +65,7 @@ private fun formatVisitedAt(epochMillis: Long): String = runCatching {
     Instant.ofEpochMilli(epochMillis)
         .atZone(ZoneId.systemDefault())
         .format(HISTORY_TIME_FORMATTER)
-}.getOrDefault("Unknown time")
+}.getOrDefault("时间未知")
 
 /**
  * Browsing history: search, "current profile vs all profiles" scope filter,
@@ -107,10 +107,10 @@ fun HistoryScreen(
         modifier = modifier,
         topBar = {
             TopAppBar(
-                title = { Text("History") },
+                title = { Text("历史记录") },
                 actions = {
                     IconButton(onClick = { showClearDialog = true }) {
-                        Icon(Icons.Filled.DeleteSweep, contentDescription = "Clear all history")
+                        Icon(Icons.Filled.DeleteSweep, contentDescription = "清空历史")
                     }
                 },
             )
@@ -129,12 +129,12 @@ fun HistoryScreen(
                     .padding(horizontal = 16.dp, vertical = 8.dp),
                 singleLine = true,
                 shape = RoundedCornerShape(16.dp),
-                placeholder = { Text("Search history") },
+                placeholder = { Text("搜索历史记录") },
                 leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                 trailingIcon = {
                     if (searchQuery.isNotEmpty()) {
                         IconButton(onClick = { searchQuery = "" }) {
-                            Icon(Icons.Filled.Clear, contentDescription = "Clear search")
+                            Icon(Icons.Filled.Clear, contentDescription = "清除搜索")
                         }
                     }
                 },
@@ -144,7 +144,7 @@ fun HistoryScreen(
                 ),
             )
 
-            val scopeOptions = listOf("This profile", "All profiles")
+            val scopeOptions = listOf("当前环境", "全部环境")
             SingleChoiceSegmentedButtonRow(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -191,7 +191,7 @@ fun HistoryScreen(
     pendingDelete?.let { entry ->
         AlertDialog(
             onDismissRequest = { pendingDelete = null },
-            title = { Text("Delete history entry?") },
+            title = { Text("删除此历史记录？") },
             text = { Text(entry.title.ifBlank { entry.url }) },
             confirmButton = {
                 TextButton(
@@ -200,11 +200,11 @@ fun HistoryScreen(
                         onDeleteEntry(entry)
                     },
                 ) {
-                    Text("Delete")
+                    Text("删除")
                 }
             },
             dismissButton = {
-                TextButton(onClick = { pendingDelete = null }) { Text("Cancel") }
+                TextButton(onClick = { pendingDelete = null }) { Text("取消") }
             },
         )
     }
@@ -212,9 +212,9 @@ fun HistoryScreen(
     if (showClearDialog) {
         AlertDialog(
             onDismissRequest = { showClearDialog = false },
-            title = { Text("Clear all history?") },
+            title = { Text("清空全部历史记录？") },
             text = {
-                Text("Every stored visit will be permanently removed. This cannot be undone.")
+                Text("所有已保存的访问记录将被永久删除，且无法恢复。")
             },
             confirmButton = {
                 TextButton(
@@ -223,11 +223,11 @@ fun HistoryScreen(
                         onClearAll()
                     },
                 ) {
-                    Text("Clear all")
+                    Text("全部清空")
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showClearDialog = false }) { Text("Cancel") }
+                TextButton(onClick = { showClearDialog = false }) { Text("取消") }
             },
         )
     }
@@ -288,7 +288,7 @@ private fun HistoryRow(
             IconButton(onClick = onDelete) {
                 Icon(
                     imageVector = Icons.Filled.Delete,
-                    contentDescription = "Delete entry",
+                    contentDescription = "删除记录",
                     tint = MaterialTheme.colorScheme.error,
                 )
             }
@@ -308,7 +308,7 @@ private fun EmptyHistoryState(hasFilters: Boolean, modifier: Modifier = Modifier
             )
             Spacer(modifier = Modifier.height(12.dp))
             Text(
-                text = if (hasFilters) "No history entries match" else "No history for this profile",
+                text = if (hasFilters) "没有匹配的历史记录" else "当前环境暂无历史记录",
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

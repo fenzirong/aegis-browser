@@ -43,7 +43,7 @@ import java.util.Locale
 
 /** Formats a byte count for display; negative values mean "unknown". */
 private fun formatBytes(bytes: Long): String {
-    if (bytes < 0L) return "Unknown size"
+    if (bytes < 0L) return "大小未知"
     if (bytes < 1024L) return "$bytes B"
     val kb = bytes / 1024.0
     if (kb < 1024.0) return String.format(Locale.US, "%.1f KB", kb)
@@ -54,12 +54,12 @@ private fun formatBytes(bytes: Long): String {
 
 /** Human-friendly status label for a [DownloadEntity.status] value. */
 private fun statusLabel(status: String): String = when (status.uppercase(Locale.ROOT)) {
-    "PENDING" -> "Pending"
-    "RUNNING" -> "Downloading"
-    "PAUSED" -> "Paused"
-    "COMPLETED" -> "Completed"
-    "FAILED" -> "Failed"
-    "CANCELLED" -> "Cancelled"
+    "PENDING" -> "等待中"
+    "RUNNING" -> "下载中"
+    "PAUSED" -> "已暂停"
+    "COMPLETED" -> "已完成"
+    "FAILED" -> "失败"
+    "CANCELLED" -> "已取消"
     else -> status
 }
 
@@ -89,7 +89,7 @@ fun DownloadsScreen(
 ) {
     Scaffold(
         modifier = modifier,
-        topBar = { TopAppBar(title = { Text("Downloads") }) },
+        topBar = { TopAppBar(title = { Text("下载管理") }) },
     ) { innerPadding ->
         if (downloads.isEmpty()) {
             EmptyDownloadsState(
@@ -150,7 +150,7 @@ private fun DownloadCard(
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = download.fileName.ifBlank { "Unnamed download" },
+                    text = download.fileName.ifBlank { "未命名下载" },
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
@@ -223,7 +223,7 @@ private fun DownloadCard(
                         modifier = Modifier.size(16.dp),
                     )
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Open")
+                    Text("打开")
                 }
                 Spacer(modifier = Modifier.width(8.dp))
                 Button(
@@ -239,7 +239,7 @@ private fun DownloadCard(
                         modifier = Modifier.size(16.dp),
                     )
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Delete")
+                    Text("删除")
                 }
             }
         }
@@ -258,13 +258,13 @@ private fun EmptyDownloadsState(modifier: Modifier = Modifier) {
             )
             Spacer(modifier = Modifier.height(12.dp))
             Text(
-                text = "No downloads yet",
+                text = "还没有下载记录",
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Files you download appear here.",
+                text = "你下载的文件会显示在这里。",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.outline,
             )

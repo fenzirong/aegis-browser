@@ -114,25 +114,25 @@ fun ProfileEditorDialog(
                         title = {
                             Text(
                                 text = if (profile.name.isBlank()) {
-                                    "New Profile"
+                                    "新建环境"
                                 } else {
-                                    "Edit Profile"
+                                    "编辑环境"
                                 },
                             )
                         },
                         navigationIcon = {
                             IconButton(onClick = onDismiss) {
-                                Icon(Icons.Filled.Close, contentDescription = "Cancel")
+                                Icon(Icons.Filled.Close, contentDescription = "取消")
                             }
                         },
                         actions = {
-                            TextButton(onClick = onDismiss) { Text("Cancel") }
+                            TextButton(onClick = onDismiss) { Text("取消") }
                             Button(
                                 onClick = { onSave(draft.normalised()) },
                                 enabled = canSave,
                                 modifier = Modifier.padding(end = 8.dp),
                             ) {
-                                Text("Save")
+                                Text("保存")
                             }
                         },
                         colors = TopAppBarDefaults.topAppBarColors(
@@ -151,27 +151,27 @@ fun ProfileEditorDialog(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     // ------------------------------------------------ identity
-                    EditorSection(title = "Identity", subtitle = "How this profile is labelled.") {
+                    EditorSection(title = "标识信息", subtitle = "该环境在列表中的名称与标注。") {
                         TextInput(
-                            label = "Name",
+                            label = "名称",
                             value = draft.name,
                             onValueChange = { draft = draft.copy(name = it) },
                             singleLine = true,
                             isError = draft.name.isBlank(),
                             supportingText = if (draft.name.isBlank()) {
-                                "A name is required."
+                                "名称为必填项。"
                             } else {
                                 null
                             },
                         )
                         TextInput(
-                            label = "Group",
+                            label = "分组",
                             value = draft.groupName,
                             onValueChange = { draft = draft.copy(groupName = it) },
                             singleLine = true,
                         )
                         TextInput(
-                            label = "Notes",
+                            label = "备注",
                             value = draft.notes,
                             onValueChange = { draft = draft.copy(notes = it) },
                             minLines = 2,
@@ -179,10 +179,10 @@ fun ProfileEditorDialog(
                         )
 
                         Spacer(Modifier.height(2.dp))
-                        Text("OS preset", style = MaterialTheme.typography.labelLarge)
+                        Text("系统预设", style = MaterialTheme.typography.labelLarge)
                         Text(
-                            text = "Tapping a preset rewrites the UA, platform, locale, " +
-                                "timezone, screen metrics and WebGL strings together.",
+                            text = "点击一个预设会同时重写 UA、平台、语言、时区、" +
+                                "屏幕参数与 WebGL 字符串。",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -216,12 +216,11 @@ fun ProfileEditorDialog(
                                     modifier = Modifier.size(18.dp),
                                 )
                                 Spacer(Modifier.width(6.dp))
-                                Text("Randomize Seed")
+                                Text("随机种子")
                             }
                         }
                         Text(
-                            text = "The seed drives every generated noise value: same seed " +
-                                "means an identical fingerprint across sessions.",
+                            text = "种子派生全部噪声值：同一种子意味着跨会话完全一致的指纹。",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -229,8 +228,8 @@ fun ProfileEditorDialog(
 
                     // --------------------------------------- browser / device
                     EditorSection(
-                        title = "Browser & Device",
-                        subtitle = "User agent, locale and hardware surface.",
+                        title = "浏览器与设备",
+                        subtitle = "User-Agent、语言区域与硬件参数。",
                     ) {
                         TextInput(
                             label = "User-Agent",
@@ -242,7 +241,7 @@ fun ProfileEditorDialog(
                             isError = draft.userAgent.isBlank(),
                         )
                         TextInput(
-                            label = "Platform (navigator.platform)",
+                            label = "平台（navigator.platform）",
                             value = draft.platform,
                             onValueChange = { draft = draft.copy(platform = it) },
                             singleLine = true,
@@ -256,7 +255,7 @@ fun ProfileEditorDialog(
                             mono = true,
                         )
                         TextInput(
-                            label = "Timezone",
+                            label = "时区",
                             value = draft.timezone,
                             onValueChange = { draft = draft.copy(timezone = it) },
                             singleLine = true,
@@ -265,13 +264,13 @@ fun ProfileEditorDialog(
 
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             IntInput(
-                                label = "Screen width",
+                                label = "屏幕宽度",
                                 value = draft.screenWidth,
                                 modifier = Modifier.weight(1f),
                                 onValueChange = { draft = draft.copy(screenWidth = it) },
                             )
                             IntInput(
-                                label = "Screen height",
+                                label = "屏幕高度",
                                 value = draft.screenHeight,
                                 modifier = Modifier.weight(1f),
                                 onValueChange = { draft = draft.copy(screenHeight = it) },
@@ -280,19 +279,19 @@ fun ProfileEditorDialog(
 
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             FloatInput(
-                                label = "Pixel ratio",
+                                label = "像素比",
                                 value = draft.devicePixelRatio,
                                 modifier = Modifier.weight(1f),
                                 onValueChange = { draft = draft.copy(devicePixelRatio = it) },
                             )
                             IntInput(
-                                label = "CPU cores",
+                                label = "CPU 核心数",
                                 value = draft.hardwareConcurrency,
                                 modifier = Modifier.weight(1f),
                                 onValueChange = { draft = draft.copy(hardwareConcurrency = it) },
                             )
                             IntInput(
-                                label = "Memory (GB)",
+                                label = "内存（GB）",
                                 value = draft.deviceMemory,
                                 modifier = Modifier.weight(1f),
                                 onValueChange = { draft = draft.copy(deviceMemory = it) },
@@ -302,8 +301,8 @@ fun ProfileEditorDialog(
 
                     // ----------------------------------------- spoof controls
                     EditorSection(
-                        title = "Spoof Controls",
-                        subtitle = "Noise keeps a surface stable; block hides it.",
+                        title = "指纹伪装",
+                        subtitle = "噪声让该特征保持稳定值，屏蔽则直接隐藏。",
                     ) {
                         ModeChips(
                             label = "Canvas",
@@ -318,14 +317,14 @@ fun ProfileEditorDialog(
                             onSelect = { draft = draft.copy(webglMode = it) },
                         )
                         TextInput(
-                            label = "WebGL vendor",
+                            label = "WebGL 厂商",
                             value = draft.webglVendor,
                             onValueChange = { draft = draft.copy(webglVendor = it) },
                             singleLine = true,
                             mono = true,
                         )
                         TextInput(
-                            label = "WebGL renderer",
+                            label = "WebGL 渲染器",
                             value = draft.webglRenderer,
                             onValueChange = { draft = draft.copy(webglRenderer = it) },
                             minLines = 2,
@@ -334,7 +333,7 @@ fun ProfileEditorDialog(
                         )
                         HorizontalDivider()
                         ModeChips(
-                            label = "Audio",
+                            label = "音频",
                             options = listOf(MODE_NOISE, MODE_OFF),
                             selected = draft.audioMode,
                             onSelect = { draft = draft.copy(audioMode = it) },
@@ -346,7 +345,7 @@ fun ProfileEditorDialog(
                             onSelect = { draft = draft.copy(webrtcMode = it) },
                         )
                         TextInput(
-                            label = "WebRTC public IP",
+                            label = "WebRTC 公网 IP",
                             value = draft.webrtcPublicIp,
                             onValueChange = { draft = draft.copy(webrtcPublicIp = it) },
                             singleLine = true,
@@ -355,40 +354,39 @@ fun ProfileEditorDialog(
                             supportingText = if (
                                 draft.webrtcMode.trim().uppercase() == MODE_ALTERED
                             ) {
-                                "Used when WebRTC is ALTERED; leave empty to derive it from " +
-                                    "the proxy."
+                                "仅在 WebRTC 为「改写」时生效；留空则由代理自动推导。"
                             } else {
                                 null
                             },
                         )
                         HorizontalDivider()
                         SettingSwitch(
-                            title = "ClientRects noise",
-                            subtitle = "Perturb getBoundingClientRect by sub-pixel amounts.",
+                            title = "ClientRects 噪声",
+                            subtitle = "以亚像素级偏移扰动 getBoundingClientRect 的返回值。",
                             checked = draft.clientRectsNoise,
                             onCheckedChange = { draft = draft.copy(clientRectsNoise = it) },
                         )
                         SettingSwitch(
-                            title = "Fonts masking",
-                            subtitle = "Answer font probing with the preset's font list.",
+                            title = "字体伪装",
+                            subtitle = "以预设的字体列表应答字体探测。",
                             checked = draft.fontsMasking,
                             onCheckedChange = { draft = draft.copy(fontsMasking = it) },
                         )
                         SettingSwitch(
-                            title = "Battery spoof",
-                            subtitle = "Report a stable charging state and level.",
+                            title = "电池信息伪装",
+                            subtitle = "上报稳定一致的充电状态与电量。",
                             checked = draft.batterySpoof,
                             onCheckedChange = { draft = draft.copy(batterySpoof = it) },
                         )
                         SettingSwitch(
-                            title = "MediaDevices spoof",
-                            subtitle = "Enumerate a device set that matches the UA.",
+                            title = "媒体设备伪装",
+                            subtitle = "枚举与 UA 相匹配的设备列表。",
                             checked = draft.mediaDevicesSpoof,
                             onCheckedChange = { draft = draft.copy(mediaDevicesSpoof = it) },
                         )
                         SettingSwitch(
-                            title = "Do Not Track",
-                            subtitle = "Send a DNT: 1 request header.",
+                            title = "禁止跟踪（DNT）",
+                            subtitle = "发送 DNT: 1 请求头。",
                             checked = draft.doNotTrack,
                             onCheckedChange = { draft = draft.copy(doNotTrack = it) },
                         )
@@ -396,11 +394,11 @@ fun ProfileEditorDialog(
 
                     // ---------------------------------------- network proxy
                     EditorSection(
-                        title = "Network Proxy",
-                        subtitle = "Egress is bound to this profile.",
+                        title = "网络代理",
+                        subtitle = "该环境的出网流量统一走此代理。",
                     ) {
                         ModeChips(
-                            label = "Proxy type",
+                            label = "代理类型",
                             options = listOf(
                                 PROXY_DIRECT,
                                 PROXY_HTTP,
@@ -416,7 +414,7 @@ fun ProfileEditorDialog(
 
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             TextInput(
-                                label = "Host",
+                                label = "主机",
                                 value = draft.proxyHost,
                                 onValueChange = { draft = draft.copy(proxyHost = it) },
                                 singleLine = true,
@@ -425,7 +423,7 @@ fun ProfileEditorDialog(
                                 modifier = Modifier.weight(2f),
                             )
                             IntInput(
-                                label = "Port",
+                                label = "端口",
                                 value = draft.proxyPort,
                                 onValueChange = { draft = draft.copy(proxyPort = it) },
                                 enabled = !directProxy,
@@ -434,14 +432,14 @@ fun ProfileEditorDialog(
                             )
                         }
                         TextInput(
-                            label = "Username",
+                            label = "用户名",
                             value = draft.proxyUsername,
                             onValueChange = { draft = draft.copy(proxyUsername = it) },
                             singleLine = true,
                             enabled = !directProxy,
                         )
                         TextInput(
-                            label = "Password",
+                            label = "密码",
                             value = draft.proxyPassword,
                             onValueChange = { draft = draft.copy(proxyPassword = it) },
                             singleLine = true,
@@ -460,9 +458,9 @@ fun ProfileEditorDialog(
                                             Icons.Filled.Visibility
                                         },
                                         contentDescription = if (showPassword) {
-                                            "Hide proxy password"
+                                            "隐藏代理密码"
                                         } else {
-                                            "Show proxy password"
+                                            "显示代理密码"
                                         },
                                     )
                                 }
@@ -470,8 +468,7 @@ fun ProfileEditorDialog(
                         )
                         if (!directProxy && draft.proxyUsername.isNotBlank()) {
                             Text(
-                                text = "WebView's proxy override has no credential channel - " +
-                                    "front the proxy with an IP allow-list.",
+                                text = "WebView 的代理设置没有独立凭据通道 —— 请改为 IP 白名单放行。",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -500,9 +497,9 @@ fun ProfileEditorDialog(
                                         strokeWidth = 2.dp,
                                     )
                                     Spacer(Modifier.width(8.dp))
-                                    Text("Testing…")
+                                    Text("测试中…")
                                 } else {
-                                    Text("Test Proxy")
+                                    Text("测试代理")
                                 }
                             }
                             Text(
@@ -535,9 +532,9 @@ fun ProfileEditorDialog(
                                 Column(modifier = Modifier.padding(12.dp)) {
                                     Text(
                                         text = if (result.ok) {
-                                            "Proxy reachable"
+                                            "代理可用"
                                         } else {
-                                            "Proxy unreachable"
+                                            "代理不可达"
                                         },
                                         style = MaterialTheme.typography.labelLarge,
                                     )
@@ -553,8 +550,8 @@ fun ProfileEditorDialog(
 
                     // ---------------------------------------------- cookies
                     EditorSection(
-                        title = "Cookies",
-                        subtitle = "Per-profile cookie jar snapshot.",
+                        title = "Cookie 管理",
+                        subtitle = "该环境独立的 Cookie 存储快照。",
                     ) {
                         Text(
                             text = cookieSummary(draft.cookiesJson),
@@ -580,7 +577,7 @@ fun ProfileEditorDialog(
                                     modifier = Modifier.size(18.dp),
                                 )
                                 Spacer(Modifier.width(6.dp))
-                                Text("Import Cookies (JSON/Netscape)")
+                                Text("导入 Cookie（JSON / Netscape）")
                             }
                             OutlinedButton(onClick = { onExportCookies(draft) }) {
                                 Icon(
@@ -589,7 +586,7 @@ fun ProfileEditorDialog(
                                     modifier = Modifier.size(18.dp),
                                 )
                                 Spacer(Modifier.width(6.dp))
-                                Text("Export Cookies")
+                                Text("导出 Cookie")
                             }
                         }
                     }
@@ -599,14 +596,14 @@ fun ProfileEditorDialog(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) {
-                            Text("Cancel")
+                            Text("取消")
                         }
                         Button(
                             onClick = { onSave(draft.normalised()) },
                             enabled = canSave,
                             modifier = Modifier.weight(1f),
                         ) {
-                            Text("Save Profile")
+                            Text("保存环境")
                         }
                     }
 
@@ -632,6 +629,21 @@ private const val PROXY_DIRECT = "DIRECT"
 private const val PROXY_HTTP = "HTTP"
 private const val PROXY_HTTPS = "HTTPS"
 private const val PROXY_SOCKS5 = "SOCKS5"
+
+/** 仅用于展示的模式/代理类型中文标签；选项值本身保持原样。 */
+private fun optionLabel(option: String): String = when (option.trim().uppercase()) {
+    MODE_NOISE -> "噪声"
+    MODE_BLOCK -> "屏蔽"
+    MODE_OFF -> "关闭"
+    MODE_DISABLED -> "禁用"
+    MODE_ALTERED -> "改写"
+    MODE_REAL -> "真实"
+    "DIRECT" -> "直连"
+    "HTTP" -> "HTTP"
+    "HTTPS" -> "HTTPS"
+    "SOCKS5" -> "SOCKS5"
+    else -> option
+}
 
 /** Result of a proxy probe, as handed back by the host. */
 private data class ProxyProbe(
@@ -842,7 +854,7 @@ private fun SeedInput(
                 cleaned.toLongOrNull()?.let(onValueChange)
             }
         },
-        label = { Text("Seed") },
+        label = { Text("种子") },
         modifier = modifier.fillMaxWidth(),
         singleLine = true,
         textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
@@ -873,7 +885,7 @@ private fun ModeChips(
                 FilterChip(
                     selected = option == current,
                     onClick = { onSelect(option) },
-                    label = { Text(option) },
+                    label = { Text(optionLabel(option)) },
                 )
             }
         }
@@ -954,15 +966,15 @@ private fun proxySummary(profile: FingerprintProfile): String {
     val type = profile.proxyType.trim().uppercase().ifBlank { PROXY_DIRECT }
     if (type == PROXY_DIRECT) return "DIRECT"
     val host = profile.proxyHost.trim()
-    if (host.isBlank()) return "$type · no endpoint"
+    if (host.isBlank()) return "$type · 未填写地址"
     return "$type · $host:${profile.proxyPort}"
 }
 
 private fun cookieSummary(cookiesJson: String): String {
     val trimmed = cookiesJson.trim()
     return when {
-        trimmed.isEmpty() || trimmed == "[]" -> "No cookies stored for this profile."
-        trimmed.startsWith("[") -> "JSON payload · ${trimmed.length} chars"
-        else -> "Netscape payload · ${trimmed.length} chars"
+        trimmed.isEmpty() || trimmed == "[]" -> "该环境暂无 Cookie。"
+        trimmed.startsWith("[") -> "JSON 数据 · ${trimmed.length} 字符"
+        else -> "Netscape 数据 · ${trimmed.length} 字符"
     }
 }

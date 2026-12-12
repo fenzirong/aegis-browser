@@ -255,8 +255,8 @@ fun BookmarksScreen(
     pendingDelete?.let { bookmark ->
         AlertDialog(
             onDismissRequest = { pendingDelete = null },
-            title = { Text("Delete bookmark?") },
-            text = { Text("\u201c${bookmark.title}\u201d will be removed from your library.") },
+            title = { Text("删除书签？") },
+            text = { Text("“${bookmark.title}”将从书签库中移除。") },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -264,11 +264,11 @@ fun BookmarksScreen(
                         onDeleteBookmark(bookmark)
                     },
                 ) {
-                    Text("Delete")
+                    Text("删除")
                 }
             },
             dismissButton = {
-                TextButton(onClick = { pendingDelete = null }) { Text("Cancel") }
+                TextButton(onClick = { pendingDelete = null }) { Text("取消") }
             },
         )
     }
@@ -304,7 +304,7 @@ private fun BookmarkRow(
             Spacer(modifier = Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                        text = bookmark.title,
+                    text = bookmark.title,
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
@@ -330,14 +330,14 @@ private fun BookmarkRow(
             IconButton(onClick = onEdit) {
                 Icon(
                     imageVector = Icons.Filled.Edit,
-                    contentDescription = "Edit bookmark",
+                    contentDescription = "编辑书签",
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             IconButton(onClick = onDelete) {
                 Icon(
                     imageVector = Icons.Filled.Delete,
-                    contentDescription = "Delete bookmark",
+                    contentDescription = "删除书签",
                     tint = MaterialTheme.colorScheme.error,
                 )
             }
@@ -357,14 +357,14 @@ private fun EmptyBookmarksState(hasFilters: Boolean, modifier: Modifier = Modifi
             )
             Spacer(modifier = Modifier.height(12.dp))
             Text(
-                text = if (hasFilters) "No bookmarks match your filters" else "No bookmarks yet",
+                text = if (hasFilters) "没有符合筛选条件的书签" else "还没有任何书签",
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             if (!hasFilters) {
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "Tap + to save the page you are browsing.",
+                    text = "点击 + 即可收藏当前正在浏览的页面。",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.outline,
                 )
@@ -390,20 +390,20 @@ private fun BookmarkEditorDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(if (existing == null) "Add bookmark" else "Edit bookmark") },
+        title = { Text(if (existing == null) "新建书签" else "编辑书签") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = title,
                     onValueChange = { title = it },
-                    label = { Text("Title") },
+                    label = { Text("标题") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 OutlinedTextField(
                     value = url,
                     onValueChange = { url = it },
-                    label = { Text("URL") },
+                    label = { Text("网址") },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Uri,
@@ -414,7 +414,7 @@ private fun BookmarkEditorDialog(
                 OutlinedTextField(
                     value = folder,
                     onValueChange = { folder = it },
-                    label = { Text("Folder") },
+                    label = { Text("文件夹") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -436,11 +436,11 @@ private fun BookmarkEditorDialog(
                     )
                 },
             ) {
-                Text(if (existing == null) "Save" else "Update")
+                Text(if (existing == null) "保存" else "更新")
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text("取消") }
         },
     )
 }

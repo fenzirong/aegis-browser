@@ -59,7 +59,7 @@ private val SEARCH_ENGINES: List<Pair<String, String>> = listOf(
     "baidu" to "\u767e\u5ea6",
     "yandex" to "Yandex",
     "brave" to "Brave Search",
-    "custom" to "Custom\u2026",
+    "custom" to "自定义\u2026",
 )
 
 private const val CUSTOM_ENGINE_ID = "custom"
@@ -85,13 +85,13 @@ fun SettingsScreen(
         modifier = modifier,
         topBar = {
             TopAppBar(
-                title = { Text("Settings") },
+                title = { Text("设置") },
                 navigationIcon = {
                     if (onBack != null) {
                         IconButton(onClick = onBack) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Back",
+                                contentDescription = "返回",
                             )
                         }
                     }
@@ -106,7 +106,7 @@ fun SettingsScreen(
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            item { SectionHeader("Search engine") }
+            item { SectionHeader("全局设置") }
             item {
                 SearchEnginePicker(
                     settings = settings,
@@ -114,19 +114,19 @@ fun SettingsScreen(
                 )
             }
 
-            item { SectionHeader("Privacy & Shield") }
+            item { SectionHeader("隐私与防护") }
             item {
                 SwitchRow(
-                    title = "AdBlock",
-                    subtitle = "Block ad and tracking network requests.",
+                    title = "广告拦截",
+                    subtitle = "拦截广告与追踪类网络请求。",
                     checked = settings.adBlockEnabled,
                     onCheckedChange = { onSettingsChange(settings.copy(adBlockEnabled = it)) },
                 )
             }
             item {
                 SwitchRow(
-                    title = "Tracker Shield",
-                    subtitle = "Strip known analytics and fingerprint beacons.",
+                    title = "追踪器防护",
+                    subtitle = "剥离已知的统计脚本与指纹探针。",
                     checked = settings.blockTrackers,
                     onCheckedChange = { onSettingsChange(settings.copy(blockTrackers = it)) },
                 )
@@ -134,31 +134,31 @@ fun SettingsScreen(
             item {
                 SwitchRow(
                     title = "DNS over HTTPS",
-                    subtitle = "Resolve domains through an encrypted DNS endpoint.",
+                    subtitle = "通过加密的 DNS 端点解析域名。",
                     checked = settings.dohEnabled,
                     onCheckedChange = { onSettingsChange(settings.copy(dohEnabled = it)) },
                 )
             }
             item {
                 SwitchRow(
-                    title = "Force Dark Mode",
-                    subtitle = "Apply a dark theme to sites that lack one.",
+                    title = "夜间强制暗黑",
+                    subtitle = "为本身不支持暗色的站点套用暗色主题。",
                     checked = settings.forceDarkMode,
                     onCheckedChange = { onSettingsChange(settings.copy(forceDarkMode = it)) },
                 )
             }
             item {
                 SwitchRow(
-                    title = "Desktop Mode by Default",
-                    subtitle = "Request desktop viewports for new tabs.",
+                    title = "默认电脑版",
+                    subtitle = "新建标签页时直接请求桌面版视口。",
                     checked = settings.desktopModeDefault,
                     onCheckedChange = { onSettingsChange(settings.copy(desktopModeDefault = it)) },
                 )
             }
             item {
                 SwitchRow(
-                    title = "Restore Tabs on Startup",
-                    subtitle = "Reopen the tabs that were active when you left.",
+                    title = "启动时恢复标签",
+                    subtitle = "重新打开退出时仍在使用的标签页。",
                     checked = settings.restoreTabsOnStartup,
                     onCheckedChange = {
                         onSettingsChange(settings.copy(restoreTabsOnStartup = it))
@@ -166,16 +166,16 @@ fun SettingsScreen(
                 )
             }
 
-            item { SectionHeader("Appearance") }
+            item { SectionHeader("外观") }
             item {
                 Column(modifier = Modifier.padding(vertical = 8.dp)) {
                     Text(
-                        text = "Toolbar Position",
+                        text = "工具栏位置（底部 / 顶部）",
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold,
                     )
                     Spacer(modifier = Modifier.height(8.dp))
-                    val positions = listOf("BOTTOM" to "Bottom", "TOP" to "Top")
+                    val positions = listOf("BOTTOM" to "底部", "TOP" to "顶部")
                     val selectedIndex = if (settings.toolbarPosition.uppercase() == "TOP") 1 else 0
                     SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                         positions.forEachIndexed { index, option ->
@@ -197,7 +197,7 @@ fun SettingsScreen(
                 }
             }
 
-            item { SectionHeader("Data & Backup") }
+            item { SectionHeader("数据与备份") }
             item {
                 Column(
                     modifier = Modifier.padding(vertical = 8.dp),
@@ -213,7 +213,7 @@ fun SettingsScreen(
                             modifier = Modifier.size(18.dp),
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Export Full Backup (JSON)")
+                        Text("导出完整备份 (JSON)")
                     }
                     OutlinedButton(
                         onClick = onImportBackup,
@@ -225,18 +225,18 @@ fun SettingsScreen(
                             modifier = Modifier.size(18.dp),
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Import Full Backup (JSON)")
+                        Text("导入备份 (JSON)")
                     }
                     Text(
-                        text = "Backups include profiles, bookmarks and settings. " +
-                            "Passwords are never exported.",
+                        text = "备份包含环境、书签与设置。" +
+                            "密码永远不会被导出。",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.outline,
                     )
                 }
             }
 
-            item { SectionHeader("About") }
+            item { SectionHeader("关于") }
             item { AboutCard(appVersion = appVersion) }
         }
     }
@@ -264,7 +264,7 @@ private fun SearchEnginePicker(
                 onValueChange = {},
                 readOnly = true,
                 singleLine = true,
-                label = { Text("Default search engine") },
+                label = { Text("默认搜索引擎") },
                 trailingIcon = {
                     ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded)
                 },
@@ -293,11 +293,11 @@ private fun SearchEnginePicker(
             OutlinedTextField(
                 value = settings.customSearchUrl,
                 onValueChange = { onSettingsChange(settings.copy(customSearchUrl = it)) },
-                label = { Text("Custom search URL") },
+                label = { Text("自定义搜索 URL") },
                 placeholder = { Text("https://example.com/search?q=%s") },
                 singleLine = true,
                 supportingText = {
-                    Text("Use %s (or {query}) where the query belongs.")
+                    Text("请用 %s（或 {query}）作为关键词占位符。")
                 },
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Uri,
@@ -375,12 +375,12 @@ private fun AboutCard(appVersion: String) {
                 Spacer(modifier = Modifier.width(12.dp))
                 Column {
                     Text(
-                        text = "Aegis Browser",
+                        text = "Aegis 浏览器",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                     )
                     Text(
-                        text = "Version $appVersion",
+                        text = "版本 $appVersion",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -390,24 +390,24 @@ private fun AboutCard(appVersion: String) {
             HorizontalDivider()
             Spacer(modifier = Modifier.height(12.dp))
             AboutLine(
-                label = "Kernel",
-                value = "Custom Chromium-WebView compatibility kernel",
+                label = "内核",
+                value = "自定义 Chromium-WebView 兼容内核",
             )
             AboutLine(
-                label = "Extensions",
-                value = "CRX2 / CRX3 (MV2 + MV3) installer",
+                label = "扩展",
+                value = "CRX2 / CRX3（MV2 + MV3）安装器",
             )
             AboutLine(
-                label = "Fingerprint",
-                value = "Antidetect fingerprint engine",
+                label = "指纹",
+                value = "反检测指纹引擎",
             )
             AboutLine(
-                label = "Privacy",
-                value = "On-device AdBlock, tracker shield, DoH",
+                label = "隐私",
+                value = "本地广告拦截、追踪器防护、DoH",
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Built for isolated browsing profiles on Android.",
+                text = "为 Android 上的隔离浏览环境而打造。",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.outline,
             )
