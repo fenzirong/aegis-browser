@@ -118,18 +118,18 @@ fun BookmarksScreen(
         modifier = modifier,
         topBar = {
             TopAppBar(
-                title = { Text("Bookmarks") },
+                title = { Text("书签") },
                 actions = {
                     Box {
                         IconButton(onClick = { actionsExpanded = true }) {
-                            Icon(Icons.Filled.MoreVert, contentDescription = "More actions")
+                            Icon(Icons.Filled.MoreVert, contentDescription = "更多操作")
                         }
                         DropdownMenu(
                             expanded = actionsExpanded,
                             onDismissRequest = { actionsExpanded = false },
                         ) {
                             DropdownMenuItem(
-                                text = { Text("Import Netscape HTML") },
+                                text = { Text("导入书签 (HTML)") },
                                 leadingIcon = {
                                     Icon(Icons.Filled.FileUpload, contentDescription = null)
                                 },
@@ -139,7 +139,7 @@ fun BookmarksScreen(
                                 },
                             )
                             DropdownMenuItem(
-                                text = { Text("Export Netscape HTML") },
+                                text = { Text("导出书签 (HTML)") },
                                 leadingIcon = {
                                     Icon(Icons.Filled.FileDownload, contentDescription = null)
                                 },
@@ -156,7 +156,7 @@ fun BookmarksScreen(
                             showEditor = true
                         },
                     ) {
-                        Icon(Icons.Filled.Add, contentDescription = "Add bookmark")
+                        Icon(Icons.Filled.Add, contentDescription = "新建书签")
                     }
                 },
             )
@@ -175,12 +175,12 @@ fun BookmarksScreen(
                     .padding(horizontal = 16.dp, vertical = 8.dp),
                 singleLine = true,
                 shape = RoundedCornerShape(16.dp),
-                placeholder = { Text("Search bookmarks") },
+                placeholder = { Text("搜索书签") },
                 leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                 trailingIcon = {
                     if (searchQuery.isNotEmpty()) {
                         IconButton(onClick = { searchQuery = "" }) {
-                            Icon(Icons.Filled.Clear, contentDescription = "Clear search")
+                            Icon(Icons.Filled.Clear, contentDescription = "清除搜索")
                         }
                     }
                 },
@@ -199,7 +199,7 @@ fun BookmarksScreen(
                     FilterChip(
                         selected = selectedFolder == ALL_FOLDERS,
                         onClick = { selectedFolder = ALL_FOLDERS },
-                        label = { Text("All") },
+                        label = { Text("全部") },
                     )
                 }
                 items(availableFolders, key = { it }) { folder ->
@@ -304,7 +304,7 @@ private fun BookmarkRow(
             Spacer(modifier = Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = bookmark.title,
+                        text = bookmark.title,
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 1,

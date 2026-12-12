@@ -118,7 +118,9 @@ class MainActivity : ComponentActivity() {
         viewModel.attachHost(this)
 
         setContent {
-            AegisBrowserTheme {
+            val settings by viewModel.settings.collectAsState()
+            val systemDark = androidx.compose.foundation.isSystemInDarkTheme()
+            AegisBrowserTheme(darkTheme = settings.forceDarkMode || systemDark) {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background,
@@ -329,6 +331,7 @@ private fun AegisApp(
                 extensions = extensions,
                 actions = browserActions,
                 webViewContent = { modifier -> WebViewHost(viewModel, modifier) },
+                bookmarks = bookmarks,
             )
 
             AegisRoute.TABS -> TabSwitcherScreen(
